@@ -11,6 +11,8 @@
   RULES=RULES.concat([["onClick:()=>downloadDebtByBatch(debtReportByBatch(v,y))", "onClick:()=>(window.fxDebtExcel||downloadDebtByBatch)(debtReportByBatch(v,y))", 1], ["onClick:()=>printDebtByBatch(debtReportByBatch(v,y))", "onClick:()=>(window.fxDebtPrint||printDebtByBatch)(debtReportByBatch(v,y))", 1]]);
   // 25/11/2026 — Relatórios: resumo de cada lote (entradas, saídas, gastos, lucro bruto e líquido) em indicadores-20261119.js.
   RULES=RULES.concat([["table('Comparação de lotes',", "(window.fxLotSummary?window.fxLotSummary({h,farm,rows,detail,money,sales:summarizeBatchSales}):null),table('Comparação de lotes',", 1]]);
+  // 06/12/2026 — Clientes: botão «Nova venda» na ficha do cliente (abre a venda já com o cliente escolhido).
+  RULES=RULES.concat([["(0,J.jsx)(ic,{onEditSale:", "(0,J.jsx)(ic,{onNewSale:d(`sale`)?(e=>Et(`sale`,{customer:e,quantity:1,unitPrice:27e3,amount:27e3})):void 0,onEditSale:", 2], ["onReceive:o,onEditSale:s,onDeleteSale:c", "onReceive:o,onEditSale:s,onNewSale:fxNS,onDeleteSale:c", 1], ["u&&!x&&(0,J.jsxs)(`button`,{className:`secondary`,disabled:g,onClick:()=>{ee(D.name)", "fxNS&&!x&&(0,J.jsx)(`button`,{className:`primary fx-new-sale`,disabled:g,onClick:()=>fxNS(D.name),children:`Nova venda`}),u&&!x&&(0,J.jsxs)(`button`,{className:`secondary`,disabled:g,onClick:()=>{ee(D.name)", 1]]);
   function load(src){var s=document.createElement('script');s.type='module';s.src=src;document.head.appendChild(s);}
   fetch(SRC,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(code){
     for(var i=0;i<RULES.length;i++){
